@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gatito Sigue el Mouse</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #eef;
+        }
+
+        #juego {
+            position: relative;
+            width: 500px;
+            height: 400px;
+            margin: 20px auto;
+            border: 3px solid black;
+            background-color: white;
+            overflow: hidden;
+        }
+
+        #gatito {
+            position: absolute;
+            font-size: 50px;
+            left: 200px;
+            top: 150px;
+            transition: 0.1s linear;
+        }
+
+        #mensaje {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐱 Gatito Sigue el Mouse</h1>
+    <p id="mensaje">Mueve el mouse dentro del área de juego</p>
+
+    <div id="juego">
+        <div id="gatito">🐱</div>
+    </div>
+
+    <script>
+        const juego = document.getElementById("juego");
+        const gatito = document.getElementById("gatito");
+        const mensaje = document.getElementById("mensaje");
+
+        // Evento: mover el mouse → mover gatito
+        juego.addEventListener("mousemove", (event) => {
+            const rect = juego.getBoundingClientRect();
+
+            const x = event.clientX - rect.left - 20;
+            const y = event.clientY - rect.top - 20;
+
+            gatito.style.left = x + "px";
+            gatito.style.top = y + "px";
+        });
+
+        // Evento: clic → gatito cambia color + mensaje
+        juego.addEventListener("click", () => {
+            mensaje.innerText = "¡Miau! 🐱💛";
+
+            // Cambiar color del gatito
+            gatito.style.color =
+                "rgb(" +
+                Math.random() * 255 + "," +
+                Math.random() * 255 + "," +
+                Math.random() * 255 + ")";
+
+            // Cambiar el fondo del área del juego
+            juego.style.backgroundColor =
+                "rgb(" +
+                Math.random() * 255 + "," +
+                Math.random() * 255 + "," +
+                Math.random() * 255 + ")";
+        });
+    </script>
+
+</body>
+</html>
